@@ -251,7 +251,7 @@ pub async fn handle_messages(
 
     if use_zai {
         // 重新序列化修复后的请求体
-        let new_body = match serde_json::to_value(&request) {
+        let mut new_body = match serde_json::to_value(&request) {
             Ok(v) => v,
             Err(e) => {
                 tracing::error!("Failed to serialize fixed request for z.ai: {}", e);
